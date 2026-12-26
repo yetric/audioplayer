@@ -1,6 +1,6 @@
 {
   "name": "@yetric/audioplayer",
-  "version": "1.4.0-beta.1",
+  "version": "1.4.0-beta.2",
   "description": "Headless TypeScript audio player library for modern browsers.",
   "type": "module",
   "sideEffects": false,
@@ -18,12 +18,36 @@
       "import": "./dist/react.js",
       "require": "./dist/react.cjs"
     },
+    "./timestamp": {
+      "types": "./dist/timestamp.d.ts",
+      "import": "./dist/timestamp.js",
+      "require": "./dist/timestamp.cjs"
+    },
+    "./sleep-timer": {
+      "types": "./dist/sleep-timer.d.ts",
+      "import": "./dist/sleep-timer.js",
+      "require": "./dist/sleep-timer.cjs"
+    },
+    "./positions": {
+      "types": "./dist/positions.d.ts",
+      "import": "./dist/positions.js",
+      "require": "./dist/positions.cjs"
+    },
     "./package.json": "./package.json"
   },
   "typesVersions": {
     "*": {
       "react": [
         "./dist/react.d.ts"
+      ],
+      "timestamp": [
+        "./dist/timestamp.d.ts"
+      ],
+      "sleep-timer": [
+        "./dist/sleep-timer.d.ts"
+      ],
+      "positions": [
+        "./dist/positions.d.ts"
       ]
     }
   },

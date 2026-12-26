@@ -1,6 +1,6 @@
 # 1.4: Playback Destinations and Multimedia
 
-Status: `1.4.0-beta.1` prepared, based on stable `1.3.1`. Stable npm installs remain on `1.3.1`; install `@yetric/audioplayer@beta` to evaluate M1 native destination controls (experimental), chapter navigation, and media observations. See [contract and evidence](./DESTINATIONS.md). A non-shipping controlled Cast handoff/SDK experiment exists outside the published package. Hardware validation and production Cast integration remain outstanding before stable `1.4.0`.
+Status: `1.4.0-beta.2` prepared, based on stable `1.3.1`. Stable npm installs remain on `1.3.1`; install `@yetric/audioplayer@beta` to evaluate M1 native destination controls (experimental), chapter navigation, media observations, and opt-in subpath helpers (`timestamp`, `sleep-timer`, `positions`). See [contract and evidence](./DESTINATIONS.md). A non-shipping controlled Cast handoff/SDK experiment exists outside the published package. Hardware validation and production Cast integration remain outstanding before stable `1.4.0`.
 
 ## Goal
 
