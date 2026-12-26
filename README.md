@@ -8,6 +8,8 @@ Headless TypeScript audio player for modern browsers.
 
 `1.3.1` is the current stable release.
 
+Try `1.4.0-beta.1` with `npm install @yetric/audioplayer@beta`: adds [native output controls](./docs/DESTINATIONS.md), [chapter navigation](./docs/TIMED_METADATA.md#chapter-navigation-unreleased-14), and [readiness/buffering state](./docs/CORE_GUIDE.md#media-readiness-unreleased-14). Native destination controls remain experimental until physical-device validation is recorded. A separate [Cast handoff experiment](./docs/CAST_PROTOTYPE.md) is available for development testing and is not included in the published package.
+
 `1.2` reduces integration code with relative seeking, provider-managed plugins, state selectors, and throttled React progress.
 
 `1.3` adds [timed multimedia metadata](./docs/TIMED_METADATA.md) for synchronized images, links, and text, with a Podcasting 2.0 JSON Chapters adapter and React hook. Applications supply data and rendering; the library manages active cues. Run `npm run demo:start` to try the chapter demo or open `/story/` for The Last Signal, a fictional storytelling example.
