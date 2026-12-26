@@ -1,6 +1,6 @@
 # 1.4: Playback Destinations and Multimedia
 
-Status: prototype, based on stable `1.3.1`. Native destination controls are implemented for review; see [contract and evidence](./DESTINATIONS.md). Chapter navigation and media observations are implemented; a non-shipping controlled Cast handoff/SDK experiment exists. Hardware validation and production Cast integration remain outstanding. No 1.4 release is authorized.
+Status: `1.4.0-beta.1` prepared, based on stable `1.3.1`. Stable npm installs remain on `1.3.1`; install `@yetric/audioplayer@beta` to evaluate M1 native destination controls (experimental), chapter navigation, and media observations. See [contract and evidence](./DESTINATIONS.md). A non-shipping controlled Cast handoff/SDK experiment exists outside the published package. Hardware validation and production Cast integration remain outstanding before stable `1.4.0`.
 
 ## Goal
 

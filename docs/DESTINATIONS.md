@@ -3,9 +3,9 @@ id: destinations
 slug: /destinations
 ---
 
-# Native destination prototype (unreleased 1.4)
+# Native destination prototype (1.4.0-beta.1)
 
-Experimental API for review, based on 1.3.1. No physical receiver or output-device validation has been performed. Android and a Chromecast/Google TV have since been identified for manual testing. Automated fakes establish control flow, not AirPlay support. A non-shipping Cast experiment is available; a published Cast adapter, Spotify Connect and silence skipping are unimplemented. This increment does not satisfy the complete M0/M1 release gates.
+Experimental API in `1.4.0-beta.1`, based on 1.3.1. No physical receiver or output-device validation has been performed. Android and a Chromecast/Google TV have since been identified for manual testing. Automated fakes establish control flow, not AirPlay support. A non-shipping Cast experiment is available; a published Cast adapter, Spotify Connect and silence skipping are unimplemented. Hardware validation remains required before stable `1.4.0`.
 
 ```ts
 const destinations = player.destinations();
