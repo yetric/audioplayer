@@ -263,7 +263,8 @@ it("keeps local silent on disconnect or failed stop, then returns only on explic
 it("does not restart local sound after receiver play fails during commit", async () => {
   const { player, audio, local, receiver } = await setup();
   receiver.failPlay = true;
-  expect((await audio.connect(receiver)).status).toBe("failed");
+  expect((await audio.connect(receiver)).status).toBe("connected");
+  expect(player.getState().status).toBe("error");
   expect(local.paused).toBe(true);
   expect(receiver.state.paused).toBe(true);
   expect((await audio.returnToLocal(true)).status).toBe("local");
@@ -354,5 +355,21 @@ it("honors a reentrant pause at the authority boundary instead of starting recei
   expect((await audio.connect(receiver)).status).toBe("connected");
   expect(receiver.state.paused).toBe(true);
   off();
+  player.destroy();
+});
+
+it("bounds final position reconciliation when the receiver snaps seeks to coarser granularity", async () => {
+  const { player, audio, local, receiver } = await setup();
+  const originalLoad = receiver.load.bind(receiver);
+  vi.spyOn(receiver, "load").mockImplementation(async (request) => {
+    await originalLoad(request);
+    local.currentTime = 5.4;
+  });
+  const seek = vi.spyOn(receiver, "seek").mockImplementation(async (_id, time) => {
+    receiver.publish({ currentTime: Math.floor(time) });
+  });
+  expect((await audio.connect(receiver)).status).toBe("connected");
+  expect(seek).toHaveBeenCalledTimes(2);
+  expect(receiver.state.currentTime).toBe(5);
   player.destroy();
 });

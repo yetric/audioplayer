@@ -250,10 +250,13 @@ export class HandoffAudio extends EventTarget {
       this.suppressLocal = true;
       this.local.pause();
       this.suppressLocal = false;
-      while (Math.abs(receiver.getState().currentTime - this.local.currentTime) > 0.05) {
+      let target = this.local.currentTime;
+      for (let attempts = 0; attempts < 2 && Math.abs(receiver.getState().currentTime - target) > 0.05; attempts++) {
         if (!receiver.capabilities.seek) throw new Error("Receiver cannot reconcile final position");
-        await receiver.seek(requestId, this.local.currentTime);
+        await receiver.seek(requestId, target);
         if (!this.isCurrent(version)) return { status: "superseded" };
+        if (this.local.currentTime === target) break;
+        target = this.local.currentTime;
       }
       this.freezing = false;
       this.receiver = receiver;
@@ -263,7 +266,9 @@ export class HandoffAudio extends EventTarget {
       const intent = this.intentVersion;
       this.emit("pause");
       this.emit("timeupdate");
-      if (this.resumeAtCommit && this.isCurrent(version) && intent === this.intentVersion) await receiver.play(requestId);
+      if (this.resumeAtCommit && this.isCurrent(version) && intent === this.intentVersion) {
+        await receiver.play(requestId).catch((cause) => this.report(cause, version));
+      }
       return this.isCurrent(version) ? { status: "connected" } : { status: "superseded" };
     } catch (cause) {
       return this.isCurrent(version) ? { status: "failed", cause } : { status: "superseded" };

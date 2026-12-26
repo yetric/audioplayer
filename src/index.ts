@@ -1260,9 +1260,11 @@ export const createAudioPlayer = (
       const revision = sourceRevision;
       emit("seeking", { from: state.currentTime, to: normalized, state });
       if (destroyed || revision !== sourceRevision) return;
-      setState((currentState) => ({ ...currentState,
-        media: { ...currentState.media, seeking: true, buffering: false },
-      }));
+      if (state.media.buffering) {
+        setState((currentState) => ({ ...currentState,
+          media: { ...currentState.media, buffering: false },
+        }));
+      }
 
       if (destroyed || revision !== sourceRevision) return;
       try {

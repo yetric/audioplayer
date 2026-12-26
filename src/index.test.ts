@@ -326,6 +326,8 @@ describe("createAudioPlayer", () => {
     audio.dispatch("waiting");
     audio.dispatch("playing");
     expect(player.getState().media.buffering).toBe(false);
+    player.seek(audio.currentTime);
+    expect(player.getState().media.seeking).toBe(false);
     player.destroy();
   });
 
