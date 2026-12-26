@@ -125,6 +125,20 @@ Use this hook in a separate timeline component. A parent using the whole-state h
 
 For server-rendered apps, see [Server rendering](./SERVER_RENDERING.md).
 
-## Timed content (1.3 development)
+## Timed content (1.3+)
 
 `useAudioPlayerCues(controller)` subscribes to an application-owned cue controller. It re-renders when the source or active cue objects change and releases its subscription on unmount. It does not create or destroy the controller. See [Timed metadata](./TIMED_METADATA.md#react) for usage and lifecycle details.
+
+## Sleep timer and per-source positions (1.4.0-beta.2)
+
+```tsx
+import {
+  useAudioPlayerSleepTimer,
+  useAudioPlayerPosition,
+} from "@yetric/audioplayer/react";
+```
+
+- `useAudioPlayerSleepTimer(controller)` subscribes to an application-owned controller from `@yetric/audioplayer/sleep-timer` and returns `AudioPlayerSleepTimerState` (`{ active, endsAt, remainingSeconds }`).
+- `useAudioPlayerPosition(controller, sourceId)` subscribes to an application-owned controller from `@yetric/audioplayer/positions` and returns `StoredSourcePosition | null` for `sourceId`.
+
+Both hooks follow the same ownership model as `useAudioPlayerCues`: they subscribe and release on unmount without creating or destroying the controller. See [Recipes](./RECIPES.md) for attachment examples.
