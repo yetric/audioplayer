@@ -50,6 +50,9 @@ Primary exported types:
 - `useAudioPlayer`
 - `useAudioPlayerState`
 - `useAudioPlayerProgress`
+- `useAudioPlayerCues`
+- `useAudioPlayerSleepTimer`
+- `useAudioPlayerPosition`
 
 ## Command Semantics
 
@@ -188,13 +191,23 @@ The exported player state is intended to be plain-data and serializable:
 - `ended`: playback finished without silent reset
 - `error`: last operation failed
 
-### `media` (unreleased 1.4)
+### `media` (1.4.0-beta.2)
 
 An additive `AudioPlayerMediaState` snapshot reports `readyState: number | null`, `buffering: boolean` and `seeking: boolean`. It is independent of `PlayerStatus` and native destination connection state. These values describe observed media activity, not automatic network recovery or audible hardware confirmation. See the [readiness contract](./CORE_GUIDE.md#media-readiness-unreleased-14).
 
-### Chapter navigation (unreleased 1.4)
+### Chapter navigation (1.4.0-beta.2)
 
 `attachAudioPlayerChapters` owns an existing-style cue controller and adds stable chapter navigation snapshots and seek helpers. It does not own a separate playback timeline. Hidden markers, ties, explicit ends and previous/restart behavior are specified in [timed metadata](./TIMED_METADATA.md#chapter-navigation-unreleased-14).
+
+### Optional subpath exports (1.4.0-beta.2)
+
+To keep core `@yetric/audioplayer` within its 8 KiB gzip budget, additional podcast helpers ship as opt-in subpath exports:
+
+- `@yetric/audioplayer/timestamp`: `buildTimestampParam(seconds)`, `parseTimestampParam(value, duration?)`, and `seekWhenReady(player, seconds)`.
+- `@yetric/audioplayer/sleep-timer`: `attachAudioPlayerSleepTimer(player, options?)` with `start({ minutes })`, `start({ atEndOfSource: true })`, `extend(minutes)`, `cancel()`, optional volume fade-out/restore, and `sleepstart` / `sleepend` / `sleepcancel` events.
+- `@yetric/audioplayer/positions`: `attachAudioPlayerPositions(player, options?)` and `createLocalStoragePositionsAdapter(key?)` with bounded per-source position storage (`getPosition`, `list`, `isPlayed`, `clear`), once-per-source `played` event, automatic position restore, and per-group playback rate memory (`getRate`, `clearRate`).
+
+See [Recipes](./RECIPES.md) for usage examples.
 
 ### `queue`
 
