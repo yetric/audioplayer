@@ -11,7 +11,17 @@ import {
   type AudioPlayerState,
   type PersistedPlayerState,
 } from "./index";
-import { AudioPlayerProvider, useAudioPlayer, useAudioPlayerState, useAudioPlayerProgress, useAudioPlayerCues } from "./react";
+import {
+  AudioPlayerProvider,
+  useAudioPlayer,
+  useAudioPlayerState,
+  useAudioPlayerProgress,
+  useAudioPlayerCues,
+  useAudioPlayerSleepTimer,
+  useAudioPlayerPosition,
+} from "./react";
+import { attachAudioPlayerSleepTimer } from "./sleep-timer";
+import { attachAudioPlayerPositions } from "./positions";
 
 class FakeAudio {
   static instances: FakeAudio[] = [];
@@ -682,6 +692,49 @@ describe("react adapter", () => {
 
       expect(onReport).toHaveBeenCalled();
       expect(onReport.mock.lastCall?.[0].sourceId).toBe("episode-1");
+    });
+
+    it("subscribes to sleep timer and per-source position hooks", async () => {
+      const player = createAudioPlayer();
+      await player.load(episode);
+      const sleepTimer = attachAudioPlayerSleepTimer(player);
+      const positions = attachAudioPlayerPositions(player, {
+        adapter: { load: () => null, save: () => {} },
+      });
+
+      const Status = () => {
+        const timer = useAudioPlayerSleepTimer(sleepTimer);
+        const pos = useAudioPlayerPosition(positions, episode.id);
+        return (
+          <p>
+            {String(timer.active)}:{String(timer.endsAt)}:{pos?.currentTime ?? "none"}
+          </p>
+        );
+      };
+
+      render(
+        <StrictMode>
+          <AudioPlayerProvider player={player}>
+            <Status />
+          </AudioPlayerProvider>
+        </StrictMode>,
+      );
+      expect(container.textContent).toBe("false:null:none");
+
+      act(() => {
+        sleepTimer.start({ atEndOfSource: true });
+        FakeAudio.instances[0].currentTime = 42;
+        FakeAudio.instances[0].dispatch("timeupdate");
+      });
+      expect(container.textContent).toBe("true:end-of-source:42");
+
+      act(() => {
+        root.unmount();
+      });
+      sleepTimer.destroy();
+      positions.destroy();
+      player.destroy();
+      root = createRoot(container);
     });
   });
 });

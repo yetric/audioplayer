@@ -54,3 +54,25 @@ test("chapter conversion and cue controllers load from ESM and CommonJS", () => 
     assert.equal(typeof require("@yetric/audioplayer/react").useAudioPlayerCues, "function");
   }
 });
+
+test("optional subpath exports load from ESM and CommonJS without browser globals", async () => {
+  const require = createRequire(import.meta.url);
+  const tsEsm = await import("@yetric/audioplayer/timestamp");
+  const tsCjs = require("@yetric/audioplayer/timestamp");
+  assert.equal(tsEsm.buildTimestampParam(734), "12m14s");
+  assert.equal(tsCjs.parseTimestampParam("12m14s"), 734);
+
+  const sleepEsm = await import("@yetric/audioplayer/sleep-timer");
+  const sleepCjs = require("@yetric/audioplayer/sleep-timer");
+  assert.equal(typeof sleepEsm.attachAudioPlayerSleepTimer, "function");
+  assert.equal(typeof sleepCjs.attachAudioPlayerSleepTimer, "function");
+
+  const posEsm = await import("@yetric/audioplayer/positions");
+  const posCjs = require("@yetric/audioplayer/positions");
+  assert.equal(typeof posEsm.attachAudioPlayerPositions, "function");
+  assert.equal(typeof posCjs.createLocalStoragePositionsAdapter, "function");
+
+  const react = require("@yetric/audioplayer/react");
+  assert.equal(typeof react.useAudioPlayerSleepTimer, "function");
+  assert.equal(typeof react.useAudioPlayerPosition, "function");
+});

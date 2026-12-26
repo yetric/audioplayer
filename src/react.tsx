@@ -23,6 +23,14 @@ import {
   type CreateAudioPlayerOptions,
   type PersistedPlayerState,
 } from "./index.js";
+import type {
+  AudioPlayerSleepTimerController,
+  AudioPlayerSleepTimerState,
+} from "./sleep-timer.js";
+import type {
+  AudioPlayerPositionsController,
+  StoredSourcePosition,
+} from "./positions.js";
 
 const AudioPlayerContext = createContext<AudioPlayer | null>(null);
 
@@ -254,4 +262,18 @@ export function useAudioPlayerCues<T>(
   controller: AudioPlayerCuesController<T>,
 ): AudioPlayerCueSnapshot<T> {
   return useSyncExternalStore(controller.subscribe, controller.getSnapshot, controller.getSnapshot);
+}
+
+export function useAudioPlayerSleepTimer(
+  controller: AudioPlayerSleepTimerController,
+): AudioPlayerSleepTimerState {
+  return useSyncExternalStore(controller.subscribe, controller.getState, controller.getState);
+}
+
+export function useAudioPlayerPosition(
+  controller: AudioPlayerPositionsController,
+  sourceId: string,
+): StoredSourcePosition | null {
+  const getSnapshot = () => controller.getPosition(sourceId);
+  return useSyncExternalStore(controller.subscribe, getSnapshot, getSnapshot);
 }

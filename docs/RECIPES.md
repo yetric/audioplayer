@@ -87,3 +87,46 @@ if (player.getState().currentSourceId === source.id) {
   await player.play(source);
 }
 ```
+
+## Share a moment (`?t=`) and deep-link seek
+
+```ts
+import { buildTimestampParam, parseTimestampParam, seekWhenReady } from "@yetric/audioplayer/timestamp";
+
+const shareUrl = `${location.origin}${location.pathname}?t=${buildTimestampParam(player.getState().currentTime)}`;
+
+const target = parseTimestampParam(new URLSearchParams(location.search).get("t"));
+if (target !== null) {
+  const cancel = seekWhenReady(player, target);
+  await player.load(episode);
+  // Call cancel() on unmount if the user navigates away before metadata loads.
+}
+```
+
+## Sleep timer with fade-out
+
+```ts
+import { attachAudioPlayerSleepTimer } from "@yetric/audioplayer/sleep-timer";
+import { useAudioPlayerSleepTimer } from "@yetric/audioplayer/react";
+
+const sleepTimer = attachAudioPlayerSleepTimer(player, { fadeOutSeconds: 10 });
+sleepTimer.start({ minutes: 15 });
+// Or stop at the end of the current episode before queue auto-advance:
+sleepTimer.start({ atEndOfSource: true });
+```
+
+## Per-source position memory, played state, and per-show rate
+
+```ts
+import { attachAudioPlayerPositions } from "@yetric/audioplayer/positions";
+import { useAudioPlayerPosition } from "@yetric/audioplayer/react";
+
+const positions = attachAudioPlayerPositions(player, {
+  getRateKey: (source) => source.album ?? source.id,
+  playedThreshold: 0.95,
+});
+
+positions.on("played", ({ sourceId }) => {
+  console.log("Marked played:", sourceId);
+});
+```
