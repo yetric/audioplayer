@@ -34,11 +34,11 @@ All timestamps use the original media timeline. Playback instructions such as si
 
 Use Podcasting 2.0 formats at the boundary while keeping the core generic. Applications own RSS discovery and fetching. Dedicated chapter helpers can build on the first adapter and demo. Sleep timers, listening history, and other convenience features do not block the multimedia milestone. Details: [`RELEASE_1_3.md`](./RELEASE_1_3.md) and [`DESIGN_CUES.md`](./DESIGN_CUES.md).
 
-## Current milestone: 1.4 playback destinations (`1.4.0-beta.1`)
+## Current milestone: 1.4 playback destinations (`1.4.0-beta.2`)
 
-`1.4.0-beta.1` is published under `@yetric/audioplayer@beta`. It builds on the 1.3 timeline so output changes do not create a second player state or leave multimedia following the wrong audio position.
+`1.4.0-beta.2` is published under `@yetric/audioplayer@beta`. It builds on the 1.3 timeline so output changes do not create a second player state or leave multimedia following the wrong audio position.
 
-- Shipped in `1.4.0-beta.1`: experimental native AirPlay and audio-output selection (`player.destinations()`), chapter navigation (`attachAudioPlayerChapters`), and observable media readiness/buffering (`state.media`).
+- Shipped in `1.4.0-beta.2`: experimental native AirPlay and audio-output selection (`player.destinations()`), chapter navigation (`attachAudioPlayerChapters`), observable media readiness/buffering (`state.media`), and opt-in subpath exports (`timestamp`, `sleep-timer`, `positions`).
 - Next before stable `1.4.0`: record real-device AirPlay/output hardware validation ([`DESTINATION_VALIDATION.md`](./DESTINATION_VALIDATION.md)) and update [`SUPPORT.md`](./SUPPORT.md).
 - Later 1.4 beta (conditional on hardware validation): optional Google Cast adapter via a private transport seam, plus backend and minimal receiver work needed for protected playback grants and URL renewal. Keep the core independent of a backend or any consuming app.
 - Deferred / separate: Spotify Connect remains deferred ([`SPOTIFY_CONNECT_FEASIBILITY.md`](./SPOTIFY_CONNECT_FEASIBILITY.md)); metadata-driven silence skipping remains a separate bounded investigation with explicit local/remote limitations.
@@ -110,7 +110,7 @@ Every 1.x release is additive and ships a prerelease first. Validate changes wit
 | 1.1 | Quality and publishing | Shipped. StrictMode fix, more tests, OIDC publishing |
 | 1.2 | Less glue code, shipped | [`RELEASE_1_2.md`](./RELEASE_1_2.md) |
 | 1.3 | Timed multimedia metadata, stable (`1.3.1`) | [`RELEASE_1_3.md`](./RELEASE_1_3.md), [`DESIGN_CUES.md`](./DESIGN_CUES.md) |
-| 1.4 | Playback destinations and multimedia (`1.4.0-beta.1`) | [`RELEASE_1_4.md`](./RELEASE_1_4.md) |
+| 1.4 | Playback destinations and multimedia (`1.4.0-beta.2`) | [`RELEASE_1_4.md`](./RELEASE_1_4.md) |
 | 2.0 | Long shots, not committed | [`RELEASE_2_0.md`](./RELEASE_2_0.md), [`DOCS_PLAN.md`](./DOCS_PLAN.md) |
 
 Rules:

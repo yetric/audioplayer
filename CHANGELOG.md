@@ -4,6 +4,13 @@ All notable changes to this project should be documented in this file.
 
 The format is based on Keep a Changelog and this project follows Semantic Versioning once public releases start.
 
+## 1.4.0-beta.2 - 2026-12-26
+
+- Adds `@yetric/audioplayer/timestamp` subpath export with `buildTimestampParam`, `parseTimestampParam`, and `seekWhenReady`
+- Adds `@yetric/audioplayer/sleep-timer` subpath export with `attachAudioPlayerSleepTimer` (countdown, `atEndOfSource` before queue auto-advance, pause-aware ticking, volume fade-out/restore, and lifecycle events)
+- Adds `@yetric/audioplayer/positions` subpath export with `attachAudioPlayerPositions` and `createLocalStoragePositionsAdapter` (per-source positions, `maxEntries`/`maxAgeMs` pruning, once-per-source `played` threshold/event, automatic position restore, and per-group rate memory)
+- Adds `useAudioPlayerSleepTimer` and `useAudioPlayerPosition` React hooks to `@yetric/audioplayer/react` while keeping core `dist/index.js` unchanged within its 8 KiB gzip budget
+
 ## 1.4.0-beta.1 - 2026-12-26
 
 - Adds an experimental lazy `player.destinations()` controller for native remote pickers and permitted audio outputs, with separate capability and operation results
